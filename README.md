@@ -2,7 +2,7 @@
 
 This repo provisions a single Hetzner Cloud VM with Terraform and bootstraps it into a clean Docker host. It stops at infrastructure: after `terraform apply`, you have a Debian 12 server with Docker, Docker Compose, SSH access, and a non-root deploy user ready for manual workload installation.
 
-This version is intentionally generic so you can follow the upstream OpenClaw installation docs yourself, starting from cloning the OpenClaw repository on the VM.
+This repository is intentionally generic so you can install and operate the Dockerized workload of your choice after the host is provisioned.
 
 ## What This Repo Does
 
@@ -15,7 +15,7 @@ This version is intentionally generic so you can follow the upstream OpenClaw in
 
 ## What This Repo Does Not Do
 
-- clone, configure, or run OpenClaw
+- clone, configure, or run your application for you
 - expose any public HTTP or HTTPS services
 - create reverse-proxy, DNS, or TLS configuration
 - pre-create application-specific storage layouts
@@ -73,10 +73,7 @@ This version is intentionally generic so you can follow the upstream OpenClaw in
    ./ops/bootstrap-check.sh
    ```
 
-6. After that, stop using this repo and follow the upstream OpenClaw docs manually from the OpenClaw repository clone step onward:
-   - [OpenClaw install overview](https://docs.openclaw.ai/install)
-   - [OpenClaw Docker guide](https://docs.openclaw.ai/install/docker)
-   - [OpenClaw Hetzner guide](https://docs.openclaw.ai/install/hetzner)
+6. After that, install your workload manually on the VM using its own documentation and operational requirements.
 
 ## Provisioned Infrastructure
 
@@ -148,7 +145,7 @@ If `enable_delete_protection = true`, disable it with a normal `make terraform-a
 - This is a single-VM design; host failure still causes downtime.
 - Workload installation and lifecycle management are manual by design.
 - There is no reverse proxy, DNS automation, secret manager, or CI/CD pipeline included.
-- This repo prepares the host only. OpenClaw and any other workload remain outside its scope.
+- This repo prepares the host only. Workload installation remains outside its scope.
 
 More detail:
 

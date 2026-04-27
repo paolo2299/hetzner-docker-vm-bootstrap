@@ -77,10 +77,4 @@ cd cloud_vm_setup
 
 This repository stops here by design. Once the VM is reachable and Docker is working, follow the upstream workload documentation yourself.
 
-For OpenClaw, start from the repository clone step in the upstream docs:
-
-- [OpenClaw install overview](https://docs.openclaw.ai/install)
-- [OpenClaw Docker guide](https://docs.openclaw.ai/install/docker)
-- [OpenClaw Hetzner guide](https://docs.openclaw.ai/install/hetzner)
-
 That separation keeps this repository focused on infrastructure only and avoids baking workload decisions into Terraform or cloud-init.
