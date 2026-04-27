@@ -13,13 +13,6 @@ This repository is intentionally generic so you can install and operate the Dock
 - creates a `deploy` user with passwordless `sudo`
 - adds `deploy` to the `docker` group
 
-## What This Repo Does Not Do
-
-- clone, configure, or run your application for you
-- expose any public HTTP or HTTPS services
-- create reverse-proxy, DNS, or TLS configuration
-- pre-create application-specific storage layouts
-
 ## Prerequisites
 
 - a Hetzner Cloud project and API token
@@ -139,13 +132,6 @@ make terraform-destroy
 ```
 
 If `enable_delete_protection = true`, disable it with a normal `make terraform-apply` first, then destroy.
-
-## Limitations
-
-- This is a single-VM design; host failure still causes downtime.
-- Workload installation and lifecycle management are manual by design.
-- There is no reverse proxy, DNS automation, secret manager, or CI/CD pipeline included.
-- This repo prepares the host only. Workload installation remains outside its scope.
 
 More detail:
 
