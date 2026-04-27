@@ -1,0 +1,40 @@
+#cloud-config
+package_update: true
+package_upgrade: false
+timezone: ${timezone}
+packages:
+  - bash
+  - ca-certificates
+  - curl
+  - git
+  - sudo
+
+users:
+  - default
+  - name: ${deploy_user}
+    gecos: Deploy User
+    shell: /bin/bash
+    groups:
+      - sudo
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+write_files:
+  - path: /etc/motd
+    permissions: "0644"
+    content: |
+      ${server_name} bootstrap complete.
+      Docker host ready for manual workloads.
+
+runcmd:
+  - install -m 0755 -d /etc/apt/keyrings
+  - curl -fsSL https://download.docker.com/linux/debian/gpg -o /etc/apt/keyrings/docker.asc
+  - chmod a+r /etc/apt/keyrings/docker.asc
+  - sh -c 'echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/debian $(. /etc/os-release && echo $VERSION_CODENAME) stable" > /etc/apt/sources.list.d/docker.list'
+  - apt-get update
+  - DEBIAN_FRONTEND=noninteractive apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+  - systemctl enable --now docker
+  - usermod -aG docker ${deploy_user}
+  - touch /var/lib/bootstrap-complete
+  - chown ${deploy_user}:${deploy_user} /var/lib/bootstrap-complete

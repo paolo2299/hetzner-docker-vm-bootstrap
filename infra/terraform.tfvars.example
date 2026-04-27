@@ -1,0 +1,17 @@
+hcloud_token              = "replace-me"
+ssh_public_key            = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIreplace-this-with-your-public-key user@example"
+# ssh_public_key_path     = "/host-ssh/id_ed25519.pub"
+server_name               = "docker-host-01"
+server_type               = "cpx22"
+server_location           = "nbg1"
+server_image              = "debian-12"
+enable_server_backups     = false
+enable_delete_protection  = true
+# Optional: omit this to allow SSH from anywhere, or set it to your current IP/CIDR for tighter access.
+# ssh_allowed_cidrs       = ["203.0.113.10/32"]
+timezone                  = "UTC"
+
+labels = {
+  environment = "dev"
+  owner       = "your-name"
+}
