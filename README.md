@@ -133,9 +133,3 @@ make terraform-destroy
 
 If `enable_delete_protection = true`, disable it with a normal `make terraform-apply` first, then destroy.
 
-More detail:
-
-- [docs/architecture.md](docs/architecture.md)
-- [docs/deployment.md](docs/deployment.md)
-- [docs/troubleshooting.md](docs/troubleshooting.md)
-- [docs/troubleshooting.md](docs/troubleshooting.md)
